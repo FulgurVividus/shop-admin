@@ -1,0 +1,32 @@
+@mixin breakpoint($bp: 0)
+  @media (max-width: $bp)
+    @content
+
+.section--controlPanelStats
+  width: 100%
+  margin-top: 30px
+
+  @include breakpoint(798px)
+    margin-top: 20px
+
+  @include breakpoint(375px)
+    margin-top: 15px
+
+  .section--ul
+    display: flex
+    align-items: center
+    justify-content: space-between
+
+    @include breakpoint(798px)
+      flex-direction: column
+      gap: 30px
+
+    @include breakpoint(375px)
+      gap: 15px
+
+    .section--ul__li
+      background-color: white
+      width: 30%
+
+      @include breakpoint(798px)
+        width: 100%

@@ -1,0 +1,146 @@
+@mixin breakpoint($bp: 0)
+  @media (max-width: $bp)
+    @content
+
+$main-color: #71797E
+$secondary-color: #D3D3D3
+
+.section--goodsTable
+  width: 100%
+  margin-top: 30px
+
+  @include breakpoint(798px)
+    margin-top: 20px
+
+  @include breakpoint(375px)
+    margin-top: 15px
+
+  .section--div1
+    display: flex
+    align-items: center
+    justify-content: space-between
+    background-color: white
+    padding: 15px 20px
+    box-shadow: 10px 10px 5px lightblue
+
+    @include breakpoint(1085px)
+      flex-wrap: wrap
+      gap: 10px 0
+
+    .section--div1--div__filter
+      display: flex
+      align-items: center
+      gap: 10px
+      color: $main-color
+
+      input
+        border: none
+        outline: none
+        color: $main-color
+        padding: 5px 10px
+        border: 1px solid $secondary-color
+        border-radius: 5px
+
+        @include breakpoint(390px)
+          width: 100%
+
+      select
+        display: block
+        width: auto
+        color: $main-color
+        font: inherit
+        border: 1px solid $secondary-color
+        padding: 5px 30px
+        outline: none
+
+        @include breakpoint(390px)
+          width: 100%
+
+    .filter-1
+      order: 1
+
+    .filter-2
+      order: 2
+
+    .filter-3
+      order: 3
+
+  .section--div2
+    margin-top: 30px
+
+    @include breakpoint(600px)
+      overflow-x: auto
+      scrollbar-width: none
+
+    @include breakpoint(375px)
+      margin-top: 25px
+
+    .section--div2__table
+      width: 100%
+      text-align: left
+      background-color: white
+      padding: 10px
+
+      .section--div2__table--thead
+
+        .section--div2__table--thead--tr
+          color: $secondary-color
+
+          th
+            @include breakpoint(490px)
+              padding: 5px
+
+      .section--div2__table--tbody
+        img
+          width: 45px
+          height: 45px
+          object-fit: cover
+          background-position: center
+          margin: 10px 0
+
+          @include breakpoint(490px)
+            width: 30px
+            height: 30px
+
+        span
+          color: 	#36454F
+          font-weight: lighter
+
+        td
+          color: #36454F
+          border-bottom: 1px solid lightgray
+
+          @include breakpoint(490px)
+            padding: 5px
+
+          span
+            display: flex
+            align-items: center
+            justify-content: flex-start
+            gap: 25px
+
+            i
+              cursor: pointer
+
+        tr
+          cursor: pointer
+
+          &:hover
+            background-color: #F8F8F8
+
+        .section--div2__table--tbody--tr
+
+          .active
+            color: #32de84
+
+          .notActive
+            color: #FF2400
+
+  .section--h2__not-found
+    text-align: center
+    margin-top: 30px
+    background-image: linear-gradient(to right, black, white)
+    -webkit-background-clip: text
+    background-clip: text
+    -webkit-text-fill-color: transparent
+    color: transparent

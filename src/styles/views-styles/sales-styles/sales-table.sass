@@ -1,0 +1,58 @@
+@mixin breakpoint($bp: 0)
+  @media (max-width: $bp)
+    @content
+
+$main-color: #71797E
+$secondary-color: #D3D3D3
+
+.section--salesTable
+  width: 100%
+  margin-top: 30px
+
+  @include breakpoint(798px)
+    margin-top: 20px
+
+  @include breakpoint(375px)
+    margin-top: 15px
+
+  .section--div
+
+    @include breakpoint(540px)
+      overflow-x: auto
+      scrollbar-width: none
+
+    .section--div__table
+      width: 100%
+      text-align: left
+      background-color: white
+      padding: 10px
+
+      .section--div__table--thead
+
+        .section--div__table--thead--tr
+          color: #D3D3D3
+
+          th
+            @include breakpoint(540px)
+              padding: 0 20px
+
+      .section--div__table--tbody
+        td
+          border-bottom: 1px solid lightgray
+          color: #36454F
+          padding: 30px 0
+
+          @include breakpoint(540px)
+            padding: 30px 20px
+
+          .delivered
+            color: #32de84
+
+          .onTheWay
+            color: #FFC72C
+
+        tr
+          cursor: pointer
+
+          &:hover
+            background-color: #F8F8F8

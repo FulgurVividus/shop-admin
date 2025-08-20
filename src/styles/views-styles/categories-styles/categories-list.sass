@@ -1,0 +1,34 @@
+@mixin breakpoint($bp: 0)
+  @media (max-width: $bp)
+    @content
+
+.section--categoriesList
+  margin-top: 30px
+  width: 100%
+
+  @include breakpoint(798px)
+    margin-top: 20px
+
+  @include breakpoint(375px)
+    margin-top: 15px
+
+  .draggable--item
+    padding: 30px 20px
+    margin: 5px
+    color: #36454F
+    background-color: white
+    font-weight: 600
+    cursor: grab
+    font-size: 1.2rem
+    display: flex
+    align-items: center
+    gap: 5px
+    border-left: 3px solid #36454F
+
+    @include breakpoint(798px)
+      padding: 25px 20px
+      font-size: 1.1rem
+
+    @include breakpoint(490px)
+      padding: 20px 15px
+      font-size: 1rem

@@ -1,0 +1,33 @@
+@mixin breakpoint($bp: 0)
+  @media (max-width: $bp)
+    @content
+
+.section--goodsNavbar
+  width: 100%
+
+  .section--header
+    display: flex
+    align-items: center
+    justify-content: space-between
+
+    .section--header__h1
+      font-size: 2rem
+      color: #71797E
+
+      @include breakpoint(992px)
+        font-size: 1.8rem
+
+      @include breakpoint(375px)
+        font-size: 1.6rem
+
+    button
+      background-color: #0CAFFF
+      color: white
+      padding: 10px 20px
+      border-radius: 5px
+
+      @include breakpoint(992px)
+        padding: 10px 15px
+
+      @include breakpoint(375px)
+        padding: 5px 10px

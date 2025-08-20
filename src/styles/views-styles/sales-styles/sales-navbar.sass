@@ -1,0 +1,18 @@
+@mixin breakpoint($bp: 0)
+  @media (max-width: $bp)
+    @content
+
+.section--salesNavbar
+  width: 100%
+
+  .section--header
+
+    .section--header__h1
+      font-size: 2rem
+      color: #71797E
+
+      @include breakpoint(992px)
+        font-size: 1.8rem
+
+      @include breakpoint(375px)
+        font-size: 1.6rem
